@@ -1,0 +1,12 @@
+services:
+  db:
+    container_name: jdbc-prepared-statements-postgres
+    image: postgres:alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - ${DB_HOST_PORT}:${DB_CONTAINER_PORT}
+    volumes:
+      - ./init-db/init.sql:/docker-entrypoint-initdb.d/init.sql
